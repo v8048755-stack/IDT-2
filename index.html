@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Travel Website - Search, Book, and Review Travel Options">
+    <title>Smart Travel - Find Your Perfect Journey</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#featured">Destinations</a></li>
+                    <li><a href="pages/ai-trip-planner.html"><i class="fas fa-brain"></i> AI Planner</a></li>
+                    <li><a href="pages/itineraries.html"><i class="fas fa-map"></i> Itineraries</a></li>
+                    <li><a href="pages/restaurant-finder.html"><i class="fas fa-utensils"></i> Restaurants</a></li>
+                    <li><a href="pages/photo-spots.html"><i class="fas fa-camera"></i> Photo Spots</a></li>
+                    <li><a href="pages/profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" role="region" aria-label="Hero Section">
+        <div class="hero-content">
+            <h1>Discover Your Next Adventure</h1>
+            <p>Search, Book, and Review Travel Options</p>
+        </div>
+    </section>
+
+    <!-- Search Bar Section -->
+    <section class="search-section" id="searchSection" role="region" aria-label="Travel Search">
+        <div class="container">
+            <h2>Find Your Perfect Trip</h2>
+            <form class="search-form" id="searchForm" onsubmit="performSearch(event)">
+                <div class="form-group">
+                    <label for="tripType">Trip Type:</label>
+                    <select id="tripType" name="tripType" required aria-label="Select trip type">
+                        <option value="">Choose trip type</option>
+                        <option value="flight">Flight</option>
+                        <option value="hotel">Hotel</option>
+                        <option value="package">Package Deal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="origin">From:</label>
+                    <input type="text" id="origin" name="origin" placeholder="Departure city" required aria-label="Departure city">
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">To:</label>
+                    <input type="text" id="destination" name="destination" placeholder="Destination city" required aria-label="Destination city">
+                </div>
+
+                <div class="form-group">
+                    <label for="departDate">Departure:</label>
+                    <input type="date" id="departDate" name="departDate" required aria-label="Departure date">
+                </div>
+
+                <div class="form-group">
+                    <label for="returnDate">Return:</label>
+                    <input type="date" id="returnDate" name="returnDate" aria-label="Return date">
+                </div>
+
+                <div class="form-group">
+                    <label for="travelers">Travelers:</label>
+                    <input type="number" id="travelers" name="travelers" value="1" min="1" max="9" required aria-label="Number of travelers">
+                </div>
+
+                <button type="submit" class="btn btn-primary" aria-label="Search travel options">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Featured Destinations Section -->
+    <section class="featured-destinations" id="featured" role="region" aria-label="Featured Destinations">
+        <div class="container">
+            <h2>Featured Destinations</h2>
+            <div class="destination-grid" role="list">
+                <article class="destination-card" role="listitem">
+                    <img src="https://via.placeholder.com/300x200?text=Paris" alt="Eiffel Tower in Paris, France">
+                    <h3>Paris, France</h3>
+                    <p>Experience the magic of the City of Light</p>
+                    <div class="rating">
+                        <span class="stars" aria-label="4.8 out of 5 stars">★★★★★</span>
+                        <span class="rating-count">(2,345 reviews)</span>
+                    </div>
+                    <a href="pages/destination.html?id=paris" class="btn btn-secondary">Explore</a>
+                </article>
+
+                <article class="destination-card" role="listitem">
+                    <img src="https://via.placeholder.com/300x200?text=Tokyo" alt="Tokyo cityscape with cherry blossoms">
+                    <h3>Tokyo, Japan</h3>
+                    <p>Discover ancient temples and modern technology</p>
+                    <div class="rating">
+                        <span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span>
+                        <span class="rating-count">(1,890 reviews)</span>
+                    </div>
+                    <a href="pages/destination.html?id=tokyo" class="btn btn-secondary">Explore</a>
+                </article>
+
+                <article class="destination-card" role="listitem">
+                    <img src="https://via.placeholder.com/300x200?text=New+York" alt="New York City skyline with Statue of Liberty">
+                    <h3>New York, USA</h3>
+                    <p>The city that never sleeps awaits you</p>
+                    <div class="rating">
+                        <span class="stars" aria-label="4.7 out of 5 stars">★★★★★</span>
+                        <span class="rating-count">(3,120 reviews)</span>
+                    </div>
+                    <a href="pages/destination.html?id=newyork" class="btn btn-secondary">Explore</a>
+                </article>
+
+                <article class="destination-card" role="listitem">
+                    <img src="https://via.placeholder.com/300x200?text=Bali" alt="Tropical beach in Bali, Indonesia">
+                    <h3>Bali, Indonesia</h3>
+                    <p>Relax on pristine beaches and explore temples</p>
+                    <div class="rating">
+                        <span class="stars" aria-label="4.8 out of 5 stars">★★★★★</span>
+                        <span class="rating-count">(2,567 reviews)</span>
+                    </div>
+                    <a href="pages/destination.html?id=bali" class="btn btn-secondary">Explore</a>
+                </article>
+
+                <article class="destination-card" role="listitem">
+                    <img src="https://via.placeholder.com/300x200?text=Dubai" alt="Burj Khalifa and Dubai skyline at night">
+                    <h3>Dubai, UAE</h3>
+                    <p>Luxury shopping and desert adventures</p>
+                    <div class="rating">
+                        <span class="stars" aria-label="4.6 out of 5 stars">★★★★★</span>
+                        <span class="rating-count">(1,945 reviews)</span>
+                    </div>
+                    <a href="pages/destination.html?id=dubai" class="btn btn-secondary">Explore</a>
+                </article>
+
+                <article class="destination-card" role="listitem">
+                    <img src="https://via.placeholder.com/300x200?text=Barcelona" alt="Sagrada Familia basilica in Barcelona, Spain">
+                    <h3>Barcelona, Spain</h3>
+                    <p>Gothic architecture and vibrant culture</p>
+                    <div class="rating">
+                        <span class="stars" aria-label="4.7 out of 5 stars">★★★★★</span>
+                        <span class="rating-count">(2,234 reviews)</span>
+                    </div>
+                    <a href="pages/destination.html?id=barcelona" class="btn btn-secondary">Explore</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us" role="region" aria-label="Why Choose Smart Travel">
+        <div class="container">
+            <h2>Why Choose Smart Travel?</h2>
+            <div class="features-grid" role="list">
+                <div class="feature-card" role="listitem">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Best Prices</h3>
+                    <p>Guaranteed lowest prices on flights and hotels</p>
+                </div>
+                <div class="feature-card" role="listitem">
+                    <i class="fas fa-lock"></i>
+                    <h3>Secure Booking</h3>
+                    <p>Your payment and personal data are 100% secure</p>
+                </div>
+                <div class="feature-card" role="listitem">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Always here to help with any questions</p>
+                </div>
+                <div class="feature-card" role="listitem">
+                    <i class="fas fa-redo"></i>
+                    <h3>Easy Cancellation</h3>
+                    <p>Flexible cancellation policies for your peace of mind</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#featured">Destinations</a></li>
+                        <li><a href="#searchSection">Search</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Accessibility</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/ai-planner.js"></script>
+    <script src="js/safety.js"></script>
+    <script src="js/sharing.js"></script>
+    <script src="js/eco-score.js"></script>
+    <script src="js/cost-tracker.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/route-tracker.js"></script>
+</body>
+</html>
