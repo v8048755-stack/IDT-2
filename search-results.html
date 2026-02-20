@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and filter travel results - Smart Travel">
+    <title>Search Results - Smart Travel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#featured">Destinations</a></li>
+                    <li><a href="../index.html#searchSection">Search</a></li>
+                    <li><a href="profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="hero" style="min-height: 200px;" role="region" aria-label="Page Title">
+        <div class="hero-content">
+            <h1>Search Results</h1>
+            <p id="resultSummary">Finding your perfect travel options...</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 3rem 1rem;">
+        <div style="display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; margin-bottom: 2rem;">
+            <!-- Filters Sidebar -->
+            <aside role="navigation" aria-label="Filters">
+                <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg); position: sticky; top: 100px;">
+                    <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem;">Filters</h2>
+
+                    <!-- Price Filter -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="priceRange" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Price Range</label>
+                        <input type="range" id="priceRange" min="0" max="5000" value="5000" style="width: 100%;">
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.9rem;">
+                            <span>$0</span>
+                            <span id="priceDisplay">$5000+</span>
+                        </div>
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Rating</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label><input type="checkbox" class="ratingFilter" value="5"> 5★ & above</label>
+                            <label><input type="checkbox" class="ratingFilter" value="4"> 4★ & above</label>
+                            <label><input type="checkbox" class="ratingFilter" value="3"> 3★ & above</label>
+                            <label><input type="checkbox" class="ratingFilter" value="2"> 2★ & above</label>
+                        </div>
+                    </div>
+
+                    <!-- Type Filter -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Type</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label><input type="checkbox" class="typeFilter" value="flight"> Flight</label>
+                            <label><input type="checkbox" class="typeFilter" value="hotel"> Hotel</label>
+                            <label><input type="checkbox" class="typeFilter" value="package"> Package Deal</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;" onclick="applyFilters()">Apply Filters</button>
+                </div>
+            </aside>
+
+            <!-- Results -->
+            <div>
+                <!-- Sort Options -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <h2 id="resultsCount">Available Options</h2>
+                    <div>
+                        <label for="sortBy">Sort by:</label>
+                        <select id="sortBy" onchange="sortResults()" style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                            <option value="relevant">Most Relevant</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="newest">Newest</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Results List -->
+                <div id="resultsList" role="region" aria-label="Search Results" aria-live="polite">
+                    <div style="text-align: center; padding: 2rem;">
+                        <p>Loading results...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#featured">Destinations</a></li>
+                        <li><a href="../index.html#searchSection">Search</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Styles for this page -->
+    <style>
+        @media (max-width: 767px) {
+            main > div {
+                grid-template-columns: 1fr !important;
+            }
+
+            aside {
+                order: 2;
+            }
+
+            aside > div {
+                position: static !important;
+            }
+        }
+
+        .result-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: 200px 1fr 150px;
+            gap: 1.5rem;
+            align-items: start;
+            transition: var(--transition);
+        }
+
+        .result-card:hover {
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .result-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+        }
+
+        .result-details h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .result-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 767px) {
+            .result-card {
+                grid-template-columns: 1fr;
+            }
+
+            .result-card img {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Mock search results
+        const mockResults = [
+            {
+                id: 1,
+                type: 'flight',
+                title: 'Round Trip Flight to Paris',
+                image: 'https://via.placeholder.com/200x150?text=Flight',
+                price: 450,
+                rating: 4.8,
+                reviews: 234,
+                departure: 'May 15, 2024',
+                duration: '2h 30m',
+                airline: 'Air France'
+            },
+            {
+                id: 2,
+                type: 'hotel',
+                title: 'Luxury Hotel in Paris',
+                image: 'https://via.placeholder.com/200x150?text=Hotel',
+                price: 250,
+                rating: 4.6,
+                reviews: 567,
+                location: 'Near Eiffel Tower',
+                amenities: 'Spa, Pool, Restaurant'
+            },
+            {
+                id: 3,
+                type: 'package',
+                title: 'Paris Package Deal',
+                image: 'https://via.placeholder.com/200x150?text=Package',
+                price: 1200,
+                rating: 4.9,
+                reviews: 345,
+                includes: 'Flight + 3 nights Hotel + Tours'
+            }
+        ];
+
+        function loadResults() {
+            const params = new URLSearchParams(window.location.search);
+            const type = params.get('type');
+            const from = params.get('from');
+            const to = params.get('to');
+
+            let summary = `Showing results from <strong>${from}</strong> to <strong>${to}</strong>`;
+            if (type) {
+                summary += ` for <strong>${type}</strong>`;
+            }
+
+            document.getElementById('resultSummary').innerHTML = summary;
+            displayResults(mockResults);
+        }
+
+        function displayResults(results) {
+            const resultsList = document.getElementById('resultsList');
+            resultsList.innerHTML = '';
+
+            if (results.length === 0) {
+                resultsList.innerHTML = '<p style="text-align: center; padding: 2rem;">No results found. Try adjusting your filters.</p>';
+                return;
+            }
+
+            document.getElementById('resultsCount').textContent = `${results.length} Options Found`;
+
+            results.forEach(result => {
+                const card = document.createElement('div');
+                card.className = 'result-card';
+                card.innerHTML = `
+                    <img src="${result.image}" alt="${result.title}">
+                    <div class="result-details">
+                        <h3>${result.title}</h3>
+                        <div class="rating" style="margin-bottom: 0.5rem;">
+                            <span class="stars" aria-label="${result.rating} out of 5 stars">${'★'.repeat(Math.floor(result.rating))}</span>
+                            <span class="rating-count">(${result.reviews} reviews)</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">
+                            ${result.type === 'flight' ? `Departure: ${result.departure} | Duration: ${result.duration}` : ''}
+                            ${result.type === 'hotel' ? `${result.location} | ${result.amenities}` : ''}
+                            ${result.type === 'package' ? `Includes: ${result.includes}` : ''}
+                        </p>
+                    </div>
+                    <div>
+                        <div class="result-price">$${result.price}</div>
+                        <a href="booking.html?resultId=${result.id}" class="btn btn-primary" style="width: 100%;">Book Now</a>
+                    </div>
+                `;
+                resultsList.appendChild(card);
+            });
+        }
+
+        function applyFilters() {
+            const priceRange = document.getElementById('priceRange').value;
+            const ratingFilters = Array.from(document.querySelectorAll('.ratingFilter:checked')).map(el => el.value);
+            const typeFilters = Array.from(document.querySelectorAll('.typeFilter:checked')).map(el => el.value);
+
+            let filtered = mockResults;
+
+            if (typeFilters.length > 0) {
+                filtered = filtered.filter(r => typeFilters.includes(r.type));
+            }
+
+            if (priceRange) {
+                filtered = filtered.filter(r => r.price <= priceRange);
+            }
+
+            if (ratingFilters.length > 0) {
+                const minRating = Math.min(...ratingFilters);
+                filtered = filtered.filter(r => r.rating >= minRating);
+            }
+
+            displayResults(filtered);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function sortResults() {
+            const sortBy = document.getElementById('sortBy').value;
+            let sorted = [...mockResults];
+
+            if (sortBy === 'price-low') {
+                sorted.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                sorted.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'rating') {
+                sorted.sort((a, b) => b.rating - a.rating);
+            }
+
+            displayResults(sorted);
+        }
+
+        // Price range display
+        document.getElementById('priceRange')?.addEventListener('input', function() {
+            document.getElementById('priceDisplay').textContent = '$' + this.value + '+';
+        });
+
+        // Load results on page load
+        document.addEventListener('DOMContentLoaded', loadResults);
+    </script>
+</body>
+</html>

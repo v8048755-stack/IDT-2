@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="User profile and booking history - Smart Travel">
+    <title>My Profile - Smart Travel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#featured">Destinations</a></li>
+                    <li><a href="../index.html#searchSection">Search</a></li>
+                    <li><a href="profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="hero" style="min-height: 200px;" role="region" aria-label="Profile Page">
+        <div class="hero-content">
+            <h1>My Profile</h1>
+            <p>Manage your bookings and preferences</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 3rem 1rem;">
+        <div id="loginPrompt" style="display: none; text-align: center; padding: 2rem;">
+            <h2>Please Login</h2>
+            <p style="margin-bottom: 1.5rem;">You need to login to access your profile.</p>
+            <a href="auth.html" class="btn btn-primary">Login Now</a>
+        </div>
+
+        <div id="profileContent" style="display: none;">
+            <div style="display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; margin-bottom: 2rem;">
+                <!-- Sidebar -->
+                <aside role="navigation" aria-label="Profile Menu">
+                    <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg); position: sticky; top: 100px;">
+                        <div style="text-align: center; margin-bottom: 1.5rem;">
+                            <div style="width: 80px; height: 80px; margin: 0 auto 1rem; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3 id="userName" style="margin-bottom: 0.5rem;">User Name</h3>
+                            <p id="userEmail" style="color: var(--text-light);">user@example.com</p>
+                        </div>
+
+                        <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 1rem;">
+
+                        <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <button onclick="showSection('overview')" class="profile-btn active" style="text-align: left; background: none; border: none; padding: 0.75rem; border-radius: var(--radius-md); cursor: pointer;">
+                                <i class="fas fa-home"></i> Overview
+                            </button>
+                            <button onclick="showSection('bookings')" class="profile-btn" style="text-align: left; background: none; border: none; padding: 0.75rem; border-radius: var(--radius-md); cursor: pointer;">
+                                <i class="fas fa-ticket-alt"></i> Bookings
+                            </button>
+                            <button onclick="showSection('reviews')" class="profile-btn" style="text-align: left; background: none; border: none; padding: 0.75rem; border-radius: var(--radius-md); cursor: pointer;">
+                                <i class="fas fa-star"></i> Reviews
+                            </button>
+                            <button onclick="showSection('settings')" class="profile-btn" style="text-align: left; background: none; border: none; padding: 0.75rem; border-radius: var(--radius-md); cursor: pointer;">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 0.5rem 0;">
+                            <button onclick="logout()" class="profile-btn" style="text-align: left; background: none; border: none; padding: 0.75rem; border-radius: var(--radius-md); cursor: pointer; color: var(--danger-color);">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Content Area -->
+                <div>
+                    <!-- Overview Section -->
+                    <div id="overview" class="profile-section">
+                        <h2>Welcome Back!</h2>
+                        <p style="margin-bottom: 2rem;">Here's a summary of your account.</p>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                            <div style="background: white; border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-lg); text-align: center;">
+                                <div style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;">
+                                    <i class="fas fa-plane"></i>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;" id="totalTrips">0</div>
+                                <p style="color: var(--text-light);">Total Trips</p>
+                            </div>
+
+                            <div style="background: white; border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-lg); text-align: center;">
+                                <div style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 0.5rem;">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;" id="totalReviews">0</div>
+                                <p style="color: var(--text-light);">Reviews Given</p>
+                            </div>
+
+                            <div style="background: white; border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-lg); text-align: center;">
+                                <div style="font-size: 2rem; color: var(--accent-color); margin-bottom: 0.5rem;">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;" id="loyaltyPoints">0</div>
+                                <p style="color: var(--text-light);">Loyalty Points</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bookings Section -->
+                    <div id="bookings" class="profile-section" style="display: none;">
+                        <h2>Your Bookings</h2>
+                        <p style="margin-bottom: 1.5rem;">Manage and view your travel bookings.</p>
+
+                        <div id="bookingsList" role="region" aria-label="Your bookings" aria-live="polite">
+                            <p style="text-align: center; color: var(--text-light); padding: 2rem;">No bookings yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Section -->
+                    <div id="reviews" class="profile-section" style="display: none;">
+                        <h2>Your Reviews</h2>
+                        <p style="margin-bottom: 1.5rem;">Share your travel experiences with other travelers.</p>
+
+                        <button onclick="showSection('writeReview')" class="btn btn-primary" style="margin-bottom: 1.5rem;">
+                            <i class="fas fa-plus"></i> Write a Review
+                        </button>
+
+                        <div id="reviewsList" role="region" aria-label="Your reviews">
+                            <p style="text-align: center; color: var(--text-light); padding: 2rem;">No reviews yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div id="settings" class="profile-section" style="display: none;">
+                        <h2>Account Settings</h2>
+
+                        <form id="settingsForm" onsubmit="saveSettings(event)">
+                            <fieldset style="border: none; margin-bottom: 2rem;">
+                                <legend style="font-weight: 600; font-size: 1rem; margin-bottom: 1rem;">Personal Information</legend>
+
+                                <div class="form-control">
+                                    <label for="settingsName">Full Name</label>
+                                    <input type="text" id="settingsName" name="name" required>
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="settingsPhone">Phone Number</label>
+                                    <input type="tel" id="settingsPhone" name="phone">
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="settingsEmail">Email</label>
+                                    <input type="email" id="settingsEmail" name="email" disabled>
+                                </div>
+                            </fieldset>
+
+                            <fieldset style="border: none; margin-bottom: 2rem;">
+                                <legend style="font-weight: 600; font-size: 1rem; margin-bottom: 1rem;">Preferences</legend>
+
+                                <div class="form-control">
+                                    <label><input type="checkbox" name="newsletter"> Subscribe to newsletter</label>
+                                </div>
+
+                                <div class="form-control">
+                                    <label><input type="checkbox" name="notifications"> Email notifications for bookings</label>
+                                </div>
+
+                                <div class="form-control">
+                                    <label><input type="checkbox" name="marketing"> Marketing emails</label>
+                                </div>
+                            </fieldset>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button type="submit" class="btn btn-primary">Save Settings</button>
+                                <button type="button" onclick="showSection('overview')" class="btn btn-outline">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#featured">Destinations</a></li>
+                        <li><a href="../index.html#searchSection">Search</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Styles -->
+    <style>
+        .profile-btn:hover {
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+
+        .profile-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .booking-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .booking-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .booking-status.confirmed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .booking-status.pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .booking-status.cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 767px) {
+            main > div > div {
+                grid-template-columns: 1fr !important;
+            }
+
+            aside {
+                order: 2;
+            }
+
+            aside > div {
+                position: static !important;
+            }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        function checkLogin() {
+            if (!authManager.isAuthenticated()) {
+                document.getElementById('loginPrompt').style.display = 'block';
+                document.getElementById('profileContent').style.display = 'none';
+            } else {
+                document.getElementById('loginPrompt').style.display = 'none';
+                document.getElementById('profileContent').style.display = 'block';
+                loadProfileData();
+            }
+        }
+
+        function loadProfileData() {
+            const user = authManager.currentUser;
+            document.getElementById('userName').textContent = user.name || 'User';
+            document.getElementById('userEmail').textContent = user.email;
+
+            // Load bookings
+            const bookings = user.bookings || [];
+            const bookingsList = document.getElementById('bookingsList');
+
+            if (bookings.length === 0) {
+                bookingsList.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 2rem;">No bookings yet. <a href="search-results.html">Search and book now</a></p>';
+            } else {
+                bookingsList.innerHTML = bookings.map(booking => `
+                    <div class="booking-card">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                            <div>
+                                <h3>${booking.firstName} ${booking.lastName}</h3>
+                                <p style="color: var(--text-light); margin-bottom: 0.5rem;">
+                                    <i class="fas fa-calendar"></i> ${new Date(booking.date).toLocaleDateString()}
+                                </p>
+                            </div>
+                            <span class="booking-status ${booking.status}">${booking.status.toUpperCase()}</span>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Email</p>
+                                <p>${booking.email}</p>
+                            </div>
+                            <div>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Phone</p>
+                                <p>${booking.phone}</p>
+                            </div>
+                            <div>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Total Price</p>
+                                <p style="font-weight: 700; color: var(--primary-color);">${booking.totalPrice}</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-secondary" onclick="viewBookingDetails(${booking.id})">View Details</button>
+                            <button class="btn btn-danger" onclick="cancelBooking(${booking.id})">Cancel Booking</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.getElementById('totalTrips').textContent = bookings.length;
+            }
+
+            // Load settings
+            document.getElementById('settingsName').value = user.name || '';
+            document.getElementById('settingsPhone').value = user.phone || '';
+            document.getElementById('settingsEmail').value = user.email;
+        }
+
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.profile-section').forEach(el => {
+                el.style.display = 'none';
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.profile-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected section
+            if (section) {
+                const sectionEl = document.getElementById(section);
+                if (sectionEl) {
+                    sectionEl.style.display = 'block';
+                }
+
+                // Add active class to clicked button
+                event.target.classList.add('active');
+            }
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            const name = document.getElementById('settingsName').value;
+            const phone = document.getElementById('settingsPhone').value;
+
+            const result = authManager.updateProfile(name, phone);
+            if (result.success) {
+                showNotification('Settings saved successfully', 'success');
+                loadProfileData();
+                showSection('overview');
+            } else {
+                showNotification('Error saving settings', 'danger');
+            }
+        }
+
+        function cancelBooking(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                const result = authManager.cancelBooking(bookingId);
+                if (result.success) {
+                    showNotification('Booking cancelled successfully', 'success');
+                    loadProfileData();
+                } else {
+                    showNotification('Error cancelling booking', 'danger');
+                }
+            }
+        }
+
+        function logout() {
+            authManager.logout();
+            showNotification('You have been logged out', 'info');
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1000);
+        }
+
+        // Check login on page load
+        document.addEventListener('DOMContentLoaded', checkLogin);
+    </script>
+</body>
+</html>

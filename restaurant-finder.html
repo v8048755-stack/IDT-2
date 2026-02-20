@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Restaurant & Food Finder - Smart Travel">
+    <title>Restaurant Finder - Smart Travel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#featured">Destinations</a></li>
+                    <li><a href="ai-trip-planner.html">AI Planner</a></li>
+                    <li><a href="itineraries.html">Itineraries</a></li>
+                    <li><a href="profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" role="region" aria-label="Restaurant Finder">
+        <div class="hero-content">
+            <h1>Restaurant & Food Finder</h1>
+            <p>Discover local cuisines with budget filters</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 3rem 1rem;">
+        <!-- Search & Filter -->
+        <div style="background: var(--light-color); padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 3rem;">
+            <h2>Find the Perfect Restaurant</h2>
+            <form id="restaurantSearchForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                <div class="form-group">
+                    <label for="location">Location:</label>
+                    <input type="text" id="location" name="location" placeholder="City or area" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cuisine">Cuisine:</label>
+                    <select id="cuisine" name="cuisine">
+                        <option value="">All Cuisines</option>
+                        <option value="italian">Italian</option>
+                        <option value="japanese">Japanese</option>
+                        <option value="indian">Indian</option>
+                        <option value="thai">Thai</option>
+                        <option value="mediterranean">Mediterranean</option>
+                        <option value="vegan">Vegan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budgetRange">Budget per Person:</label>
+                    <select id="budgetRange" name="budget">
+                        <option value="">All Budgets</option>
+                        <option value="cheap">Under $10</option>
+                        <option value="moderate">$10-25</option>
+                        <option value="expensive">$25-50</option>
+                        <option value="luxury">$50+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rating">Minimum Rating:</label>
+                    <select id="rating" name="rating">
+                        <option value="">Any Rating</option>
+                        <option value="4.5">4.5+</option>
+                        <option value="4">4+</option>
+                        <option value="3.5">3.5+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dietary">Dietary:</label>
+                    <select id="dietary" name="dietary">
+                        <option value="">None</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="gluten-free">Gluten-Free</option>
+                        <option value="halal">Halal</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="padding: 1rem;">
+                    <i class="fas fa-search"></i> Search Restaurants
+                </button>
+            </form>
+        </div>
+
+        <!-- Results -->
+        <div id="restaurantResults" style="display: none;">
+            <h2 style="margin-bottom: 1.5rem;">Restaurants Found: <span id="resultCount">0</span></h2>
+
+            <div id="restaurantList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Restaurant cards will be populated here -->
+            </div>
+        </div>
+
+        <!-- No Results -->
+        <div id="noRestaurants" style="text-align: center; padding: 3rem; background: var(--light-color); border-radius: var(--radius-lg);">
+            <i class="fas fa-utensils" style="font-size: 3rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+            <h2 style="color: var(--text-light);">Search for restaurants</h2>
+            <p style="color: var(--text-light);">Use the search form above to find great food options</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#featured">Destinations</a></li>
+                        <li><a href="ai-trip-planner.html">AI Planner</a></li>
+                        <li><a href="itineraries.html">Itineraries</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        const mockRestaurants = [
+            {
+                name: 'La Bella Italia',
+                cuisine: 'Italian',
+                budget: 'moderate',
+                rating: 4.8,
+                reviews: 245,
+                avgPrice: 18,
+                address: 'Downtown District',
+                distance: 0.8,
+                dietary: ['vegan', 'vegetarian'],
+                image: 'https://via.placeholder.com/300x200?text=Italian'
+            },
+            {
+                name: 'Sakura Tokyo',
+                cuisine: 'Japanese',
+                budget: 'expensive',
+                rating: 4.9,
+                reviews: 567,
+                avgPrice: 35,
+                address: 'Riverside Area',
+                distance: 2.1,
+                dietary: [],
+                image: 'https://via.placeholder.com/300x200?text=Japanese'
+            },
+            {
+                name: 'Spice Garden',
+                cuisine: 'Indian',
+                budget: 'moderate',
+                rating: 4.6,
+                reviews: 189,
+                avgPrice: 15,
+                address: 'Old Town',
+                distance: 1.5,
+                dietary: ['vegan', 'vegetarian', 'gluten-free'],
+                image: 'https://via.placeholder.com/300x200?text=Indian'
+            },
+            {
+                name: 'Street Eats',
+                cuisine: 'Thai',
+                budget: 'cheap',
+                rating: 4.5,
+                reviews: 334,
+                avgPrice: 8,
+                address: 'Market Area',
+                distance: 0.5,
+                dietary: ['vegan'],
+                image: 'https://via.placeholder.com/300x200?text=Thai'
+            },
+            {
+                name: 'Mediterranean Bliss',
+                cuisine: 'Mediterranean',
+                budget: 'moderate',
+                rating: 4.7,
+                reviews: 278,
+                avgPrice: 22,
+                address: 'Beach Front',
+                distance: 3.2,
+                dietary: ['vegan', 'vegetarian', 'gluten-free'],
+                image: 'https://via.placeholder.com/300x200?text=Mediterranean'
+            },
+            {
+                name: 'Green Garden',
+                cuisine: 'Vegan',
+                budget: 'moderate',
+                rating: 4.8,
+                reviews: 145,
+                avgPrice: 16,
+                address: 'Eco District',
+                distance: 1.2,
+                dietary: ['vegan'],
+                image: 'https://via.placeholder.com/300x200?text=Vegan'
+            }
+        ];
+
+        document.getElementById('restaurantSearchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            searchRestaurants();
+        });
+
+        function searchRestaurants() {
+            const location = document.getElementById('location').value;
+            const cuisine = document.getElementById('cuisine').value;
+            const budget = document.getElementById('budgetRange').value;
+            const rating = parseFloat(document.getElementById('rating').value) || 0;
+            const dietary = document.getElementById('dietary').value;
+
+            let filtered = mockRestaurants;
+
+            if (cuisine) {
+                filtered = filtered.filter(r => r.cuisine.toLowerCase() === cuisine.toLowerCase());
+            }
+
+            if (budget) {
+                filtered = filtered.filter(r => r.budget === budget);
+            }
+
+            if (rating) {
+                filtered = filtered.filter(r => r.rating >= rating);
+            }
+
+            if (dietary) {
+                filtered = filtered.filter(r => r.dietary.includes(dietary) || r.dietary.length === 0);
+            }
+
+            displayRestaurants(filtered);
+        }
+
+        function displayRestaurants(restaurants) {
+            const resultsList = document.getElementById('restaurantList');
+            const resultsContainer = document.getElementById('restaurantResults');
+            const noResults = document.getElementById('noRestaurants');
+
+            if (restaurants.length === 0) {
+                resultsContainer.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            resultsContainer.style.display = 'block';
+            noResults.style.display = 'none';
+            document.getElementById('resultCount').textContent = restaurants.length;
+
+            resultsList.innerHTML = restaurants.map(restaurant => `
+                <div style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition);">
+                    <div style="height: 200px; background: url('${restaurant.image}') center/cover;"></div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem;">${restaurant.name}</h3>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">
+                            <i class="fas fa-utensils" style="color: var(--primary-color); margin-right: 0.5rem;"></i> ${restaurant.cuisine}
+                        </p>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <div>
+                                <span class="stars" style="color: var(--accent-color);">${'★'.repeat(Math.floor(restaurant.rating))}</span>
+                                <span style="color: var(--text-light); font-size: 0.9rem;">
+                                    ${restaurant.rating} (${restaurant.reviews})
+                                </span>
+                            </div>
+                            <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">
+                                $${restaurant.avgPrice}
+                            </span>
+                        </div>
+
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary-color); margin-right: 0.5rem;"></i> ${restaurant.address}
+                        </p>
+
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">
+                            <i class="fas fa-location-arrow" style="color: var(--primary-color); margin-right: 0.5rem;"></i> ${restaurant.distance} km away
+                        </p>
+
+                        ${restaurant.dietary.length > 0 ? `
+                            <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                ${restaurant.dietary.map(d => `<span style="background: #e8f5e9; color: #27ae60; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">${d}</span>`).join('')}
+                            </div>
+                        ` : ''}
+
+                        <button class="btn btn-primary" style="width: 100%;">Reserve Table</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

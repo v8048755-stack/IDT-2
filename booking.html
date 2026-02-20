@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your booking - Smart Travel">
+    <title>Booking - Smart Travel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#featured">Destinations</a></li>
+                    <li><a href="../index.html#searchSection">Search</a></li>
+                    <li><a href="profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="hero" style="min-height: 200px;" role="region" aria-label="Booking Page">
+        <div class="hero-content">
+            <h1>Complete Your Booking</h1>
+            <p>Secure payment processing</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 3rem 1rem; max-width: 900px;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+            <!-- Booking Form -->
+            <div>
+                <h2>Booking Details</h2>
+
+                <form id="bookingForm" onsubmit="submitBooking(event)">
+                    <!-- Traveler Information -->
+                    <fieldset style="border: none; margin-bottom: 2rem;">
+                        <legend style="font-weight: 600; font-size: 1.1rem; margin-bottom: 1rem;">Traveler Information</legend>
+
+                        <div class="form-control">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+
+                        <div class="form-control">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+
+                        <div class="form-control">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-control">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-control">
+                            <label for="nationality">Nationality *</label>
+                            <input type="text" id="nationality" name="nationality" required>
+                        </div>
+
+                        <div class="form-control">
+                            <label for="passportNumber">Passport Number</label>
+                            <input type="text" id="passportNumber" name="passportNumber">
+                        </div>
+                    </fieldset>
+
+                    <!-- Special Requests -->
+                    <fieldset style="border: none; margin-bottom: 2rem;">
+                        <legend style="font-weight: 600; font-size: 1.1rem; margin-bottom: 1rem;">Special Requests</legend>
+
+                        <div class="form-control">
+                            <label for="specialRequests">Additional Notes</label>
+                            <textarea id="specialRequests" name="specialRequests" placeholder="Any special requirements or preferences?"></textarea>
+                        </div>
+
+                        <div class="form-control">
+                            <label><input type="checkbox" name="wheelchairAccess"> I need wheelchair accessibility</label>
+                        </div>
+
+                        <div class="form-control">
+                            <label><input type="checkbox" name="earlyCheckIn"> I need early check-in</label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Payment Information -->
+                    <fieldset style="border: none; margin-bottom: 2rem;">
+                        <legend style="font-weight: 600; font-size: 1.1rem; margin-bottom: 1rem;">Payment Information</legend>
+
+                        <div class="form-control">
+                            <label for="cardName">Cardholder Name *</label>
+                            <input type="text" id="cardName" name="cardName" required>
+                        </div>
+
+                        <div class="form-control">
+                            <label for="cardNumber">Card Number *</label>
+                            <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required maxlength="19">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-control">
+                                <label for="expiry">Expiry Date *</label>
+                                <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required maxlength="5">
+                            </div>
+
+                            <div class="form-control">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123" required maxlength="3">
+                            </div>
+                        </div>
+
+                        <div class="form-control">
+                            <label><input type="checkbox" name="sameAsBooking" onchange="toggleBillingAddress()"> Billing address same as traveler info</label>
+                        </div>
+
+                        <div id="billingAddressFields" style="display: none;">
+                            <div class="form-control">
+                                <label for="billingAddress">Address</label>
+                                <input type="text" id="billingAddress" name="billingAddress">
+                            </div>
+
+                            <div class="form-control">
+                                <label for="billingCity">City</label>
+                                <input type="text" id="billingCity" name="billingCity">
+                            </div>
+
+                            <div class="form-control">
+                                <label for="billingPostal">Postal Code</label>
+                                <input type="text" id="billingPostal" name="billingPostal">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Terms and Conditions -->
+                    <fieldset style="border: none; margin-bottom: 2rem;">
+                        <div class="form-control">
+                            <label>
+                                <input type="checkbox" name="terms" required>
+                                I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                        <i class="fas fa-credit-card"></i> Complete Payment
+                    </button>
+                </form>
+            </div>
+
+            <!-- Booking Summary -->
+            <div>
+                <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg); position: sticky; top: 100px;">
+                    <h3>Order Summary</h3>
+
+                    <div id="bookingSummary" style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Flight</span>
+                            <strong id="flightPrice">$450</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Accommodation (3 nights)</span>
+                            <strong id="hotelPrice">$750</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Taxes & Fees</span>
+                            <strong id="taxesPrice">$120</strong>
+                        </div>
+                    </div>
+
+                    <hr style="border: none; border-top: 2px solid var(--border-color); margin-bottom: 1rem;">
+
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                        <strong style="font-size: 1.25rem;">Total</strong>
+                        <strong style="font-size: 1.25rem; color: var(--primary-color);" id="totalPrice">$1,320</strong>
+                    </div>
+
+                    <div style="background: white; padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-shield-alt" style="color: var(--secondary-color);"></i> Secure Payment
+                        </h4>
+                        <p style="font-size: 0.85rem; color: var(--text-light);">Your payment is protected with 256-bit SSL encryption.</p>
+                    </div>
+
+                    <div style="background: white; padding: 1rem; border-radius: var(--radius-md);">
+                        <h4 style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-undo" style="color: var(--secondary-color);"></i> Free Cancellation
+                        </h4>
+                        <p style="font-size: 0.85rem; color: var(--text-light);">Cancel free up to 24 hours before departure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#featured">Destinations</a></li>
+                        <li><a href="../index.html#searchSection">Search</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        function toggleBillingAddress() {
+            const checkbox = document.querySelector('input[name="sameAsBooking"]');
+            const billingFields = document.getElementById('billingAddressFields');
+            billingFields.style.display = checkbox.checked ? 'none' : 'block';
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+
+            // Check if user is logged in
+            if (!authManager.isAuthenticated()) {
+                alert('Please login to complete your booking.');
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            // Validate form
+            const form = document.getElementById('bookingForm');
+            if (!form.checkValidity()) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Create booking object
+            const booking = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                nationality: document.getElementById('nationality').value,
+                passportNumber: document.getElementById('passportNumber').value,
+                specialRequests: document.getElementById('specialRequests').value,
+                totalPrice: document.getElementById('totalPrice').textContent,
+                status: 'confirmed'
+            };
+
+            // Save booking using auth manager
+            const result = authManager.addBooking(booking);
+
+            if (result.success) {
+                alert('Booking confirmed! Your booking ID: ' + result.bookingId);
+                window.location.href = 'profile.html';
+            } else {
+                alert('Error: ' + result.message);
+            }
+        }
+
+        // Format card number input
+        document.getElementById('cardNumber')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.replace(/(\d{4})/g, '$1 ').trim();
+            e.target.value = formattedValue;
+        });
+
+        // Format expiry input
+        document.getElementById('expiry')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2);
+            }
+            e.target.value = value;
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // If user is logged in, pre-fill email and name
+            if (authManager.isAuthenticated()) {
+                const user = authManager.currentUser;
+                document.getElementById('email').value = user.email;
+                if (user.name) {
+                    const [firstName, ...lastName] = user.name.split(' ');
+                    document.getElementById('firstName').value = firstName;
+                    document.getElementById('lastName').value = lastName.join(' ');
+                }
+                if (user.phone) {
+                    document.getElementById('phone').value = user.phone;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

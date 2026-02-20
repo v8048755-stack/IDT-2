@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ready-made Travel Itineraries - Smart Travel">
+    <title>Travel Itineraries - Smart Travel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#featured">Destinations</a></li>
+                    <li><a href="ai-trip-planner.html">AI Planner</a></li>
+                    <li><a href="itineraries.html">Itineraries</a></li>
+                    <li><a href="profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" role="region" aria-label="Itineraries">
+        <div class="hero-content">
+            <h1>Ready-Made Itineraries</h1>
+            <p>Carefully crafted travel plans for popular destinations</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 3rem 1rem;">
+        <!-- Filter Section -->
+        <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Find Your Itinerary</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                <button class="itinerary-filter active" onclick="filterItineraries('all')" style="padding: 0.75rem; border: 2px solid var(--primary-color); background: var(--primary-color); color: white; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">
+                    All
+                </button>
+                <button class="itinerary-filter" onclick="filterItineraries('1day')" style="padding: 0.75rem; border: 2px solid var(--border-color); background: white; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">
+                    1-Day
+                </button>
+                <button class="itinerary-filter" onclick="filterItineraries('3day')" style="padding: 0.75rem; border: 2px solid var(--border-color); background: white; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">
+                    3-Day
+                </button>
+                <button class="itinerary-filter" onclick="filterItineraries('5day')" style="padding: 0.75rem; border: 2px solid var(--border-color); background: white; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">
+                    5-Day
+                </button>
+                <button class="itinerary-filter" onclick="filterItineraries('budget')" style="padding: 0.75rem; border: 2px solid var(--border-color); background: white; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">
+                    Budget
+                </button>
+                <button class="itinerary-filter" onclick="filterItineraries('luxury')" style="padding: 0.75rem; border: 2px solid var(--border-color); background: white; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">
+                    Luxury
+                </button>
+            </div>
+        </div>
+
+        <!-- Itineraries Grid -->
+        <div id="itinerariesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
+            <!-- 1-Day Paris Itinerary -->
+            <div class="itinerary-card" data-type="1day" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition);">
+                <div style="height: 200px; background: url('https://via.placeholder.com/400x200?text=Paris') center/cover;"></div>
+
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Paris in 1 Day</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Classic landmarks & iconic attractions</p>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem;">
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-clock"></i> 1 Day
+                        </span>
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-dollar-sign"></i> $80-120
+                        </span>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">Highlights:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem; color: var(--text-light);">
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Eiffel Tower</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Arc de Triomphe</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Louvre Museum</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Seine River</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" style="flex: 1; font-size: 0.9rem;">View Details</button>
+                        <button class="btn btn-outline" style="flex: 1; font-size: 0.9rem;" onclick="startItinerary('paris-1day')">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Day Tokyo Itinerary -->
+            <div class="itinerary-card" data-type="3day,budget" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition);">
+                <div style="height: 200px; background: url('https://via.placeholder.com/400x200?text=Tokyo') center/cover;"></div>
+
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Tokyo Adventure</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Modern city meets ancient culture</p>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem;">
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-clock"></i> 3 Days
+                        </span>
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-dollar-sign"></i> $150-250
+                        </span>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">Highlights:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem; color: var(--text-light);">
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Senso-ji Temple</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Shibuya Crossing</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Teamlab Museum</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Mt. Fuji Day Trip</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" style="flex: 1; font-size: 0.9rem;">View Details</button>
+                        <button class="btn btn-outline" style="flex: 1; font-size: 0.9rem;" onclick="startItinerary('tokyo-3day')">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Day Bali Itinerary -->
+            <div class="itinerary-card" data-type="5day,luxury" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition);">
+                <div style="height: 200px; background: url('https://via.placeholder.com/400x200?text=Bali') center/cover;"></div>
+
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Bali Paradise</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Beach, culture & wellness</p>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem;">
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-clock"></i> 5 Days
+                        </span>
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-dollar-sign"></i> $400-800
+                        </span>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">Highlights:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem; color: var(--text-light);">
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Tanah Lot Temple</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Ubud Rice Terraces</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Beach Resort Stay</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Monkey Forest</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" style="flex: 1; font-size: 0.9rem;">View Details</button>
+                        <button class="btn btn-outline" style="flex: 1; font-size: 0.9rem;" onclick="startItinerary('bali-5day')">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Day New York Budget Itinerary -->
+            <div class="itinerary-card" data-type="3day,budget" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition);">
+                <div style="height: 200px; background: url('https://via.placeholder.com/400x200?text=NYC') center/cover;"></div>
+
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem;">NYC on a Budget</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Experience NYC without breaking the bank</p>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem;">
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-clock"></i> 3 Days
+                        </span>
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-dollar-sign"></i> $120-200
+                        </span>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">Highlights:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem; color: var(--text-light);">
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Statue of Liberty</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Central Park</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Brooklyn Bridge</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Free Museums</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" style="flex: 1; font-size: 0.9rem;">View Details</button>
+                        <button class="btn btn-outline" style="flex: 1; font-size: 0.9rem;" onclick="startItinerary('nyc-3day')">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1-Day Barcelona Itinerary -->
+            <div class="itinerary-card" data-type="1day" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition);">
+                <div style="height: 200px; background: url('https://via.placeholder.com/400x200?text=Barcelona') center/cover;"></div>
+
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Barcelona's Best</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Architecture & culture in one day</p>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem;">
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-clock"></i> 1 Day
+                        </span>
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-dollar-sign"></i> $90-150
+                        </span>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">Highlights:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem; color: var(--text-light);">
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Sagrada Familia</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Park Güell</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Gothic Quarter</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Las Ramblas</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" style="flex: 1; font-size: 0.9rem;">View Details</button>
+                        <button class="btn btn-outline" style="flex: 1; font-size: 0.9rem;" onclick="startItinerary('barcelona-1day')">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Day Dubai Luxury -->
+            <div class="itinerary-card" data-type="5day,luxury" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition);">
+                <div style="height: 200px; background: url('https://via.placeholder.com/400x200?text=Dubai') center/cover;"></div>
+
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Dubai Luxury Experience</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Ultimate luxury & adventure</p>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem;">
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-clock"></i> 5 Days
+                        </span>
+                        <span style="background: var(--light-color); padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-dollar-sign"></i> $800-1500
+                        </span>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">Highlights:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem; color: var(--text-light);">
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Burj Khalifa Tour</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Desert Safari</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Luxury Hotels</li>
+                            <li><i class="fas fa-check" style="color: var(--secondary-color); margin-right: 0.5rem;"></i> Gold Souk</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" style="flex: 1; font-size: 0.9rem;">View Details</button>
+                        <button class="btn btn-outline" style="flex: 1; font-size: 0.9rem;" onclick="startItinerary('dubai-5day')">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#featured">Destinations</a></li>
+                        <li><a href="ai-trip-planner.html">AI Planner</a></li>
+                        <li><a href="itineraries.html">Itineraries</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Styles -->
+    <style>
+        .itinerary-card:hover {
+            box-shadow: var(--box-shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .itinerary-filter:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .itinerary-filter.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 767px) {
+            #itinerariesGrid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        function filterItineraries(type) {
+            // Update buttons
+            document.querySelectorAll('.itinerary-filter').forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.background = 'white';
+                btn.style.color = 'inherit';
+                btn.style.borderColor = 'var(--border-color)';
+            });
+
+            if (type === 'all') {
+                document.querySelectorAll('.itinerary-card').forEach(card => {
+                    card.style.display = 'block';
+                });
+                event.target.classList.add('active');
+                event.target.style.background = 'var(--primary-color)';
+                event.target.style.color = 'white';
+                event.target.style.borderColor = 'var(--primary-color)';
+            } else {
+                document.querySelectorAll('.itinerary-card').forEach(card => {
+                    const cardTypes = card.getAttribute('data-type').split(',');
+                    card.style.display = cardTypes.includes(type) ? 'block' : 'none';
+                });
+                event.target.classList.add('active');
+                event.target.style.background = 'var(--primary-color)';
+                event.target.style.color = 'white';
+                event.target.style.borderColor = 'var(--primary-color)';
+            }
+        }
+
+        function startItinerary(itineraryId) {
+            showNotification('Itinerary shared! Opening share options...', 'success');
+            // Typically would share to social media
+            console.log('Sharing itinerary: ' + itineraryId);
+        }
+    </script>
+</body>
+</html>

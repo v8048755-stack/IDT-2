@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Destination details and reviews - Smart Travel">
+    <title>Destination - Smart Travel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#featured">Destinations</a></li>
+                    <li><a href="../index.html#searchSection">Search</a></li>
+                    <li><a href="profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Destination Hero Image -->
+    <section style="height: 400px; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://via.placeholder.com/1200x400?text=Destination'); background-size: cover; background-position: center; display: flex; align-items: end; color: white; padding: 3rem 1rem;" role="region" aria-label="Destination Image">
+        <div class="container" style="width: 100%;">
+            <h1 id="destinationName" style="color: white; font-size: 3rem; margin-bottom: 0.5rem;">Destination Name</h1>
+            <p id="destinationTagline" style="font-size: 1.2rem;">Destination description</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 3rem 1rem;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+            <!-- Main Content -->
+            <div>
+                <!-- Overview -->
+                <section style="margin-bottom: 3rem;" role="region" aria-label="Destination Overview">
+                    <h2>About This Destination</h2>
+                    <p id="destinationDescription">Loading destination information...</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                        <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg);">
+                            <h4 style="margin-bottom: 0.5rem;">
+                                <i class="fas fa-thermometer-half" style="color: var(--primary-color);"></i> Best Time to Visit
+                            </h4>
+                            <p id="bestTime" style="color: var(--text-light);">Year-round</p>
+                        </div>
+                        <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg);">
+                            <h4 style="margin-bottom: 0.5rem;">
+                                <i class="fas fa-map-marker-alt" style="color: var(--primary-color);"></i> Distance
+                            </h4>
+                            <p id="distance" style="color: var(--text-light);">Variable</p>
+                        </div>
+                        <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg);">
+                            <h4 style="margin-bottom: 0.5rem;">
+                                <i class="fas fa-globe" style="color: var(--primary-color);"></i> Language
+                            </h4>
+                            <p id="language" style="color: var(--text-light);">Various</p>
+                        </div>
+                        <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg);">
+                            <h4 style="margin-bottom: 0.5rem;">
+                                <i class="fas fa-dollar-sign" style="color: var(--primary-color);"></i> Estimated Cost
+                            </h4>
+                            <p id="estimatedCost" style="color: var(--text-light);">From $1,500</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Highlights -->
+                <section style="margin-bottom: 3rem;" role="region" aria-label="Destination Highlights">
+                    <h2>Main Attractions</h2>
+                    <ul id="highlightsList" style="list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <li style="background: white; border-left: 4px solid var(--primary-color); padding: 1rem; border-radius: var(--radius-md);">
+                            <h4><i class="fas fa-landmark" style="color: var(--primary-color);"></i> Loading...</h4>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Reviews Section -->
+                <section role="region" aria-label="Destination Reviews">
+                    <h2>Traveler Reviews</h2>
+
+                    <button onclick="scrollToReviewForm()" class="btn btn-primary" style="margin-bottom: 1.5rem;">
+                        <i class="fas fa-plus"></i> Write a Review
+                    </button>
+
+                    <div id="reviewsList" style="display: grid; gap: 1.5rem;">
+                        <div style="background: white; border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-lg);">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <div>
+                                    <h4>Review Title</h4>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">By Reviewer • 2024</p>
+                                </div>
+                                <div class="stars" style="color: var(--accent-color); font-size: 1.3rem;">★★★★★</div>
+                            </div>
+                            <p>Loading reviews...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Review Form -->
+                <section id="reviewForm" style="margin-top: 3rem; background: var(--light-color); padding: 2rem; border-radius: var(--radius-lg); display: none;" role="region" aria-label="Write a Review">
+                    <h2>Share Your Experience</h2>
+                    <form onsubmit="submitReview(event)">
+                        <div class="form-control">
+                            <label for="reviewTitle">Title</label>
+                            <input type="text" id="reviewTitle" name="reviewTitle" required>
+                        </div>
+
+                        <div class="form-control">
+                            <label for="reviewRating">Rating</label>
+                            <select id="reviewRating" name="reviewRating" required>
+                                <option value="">Select rating</option>
+                                <option value="5">5 Stars - Excellent</option>
+                                <option value="4">4 Stars - Good</option>
+                                <option value="3">3 Stars - Average</option>
+                                <option value="2">2 Stars - Poor</option>
+                                <option value="1">1 Star - Terrible</option>
+                            </select>
+                        </div>
+
+                        <div class="form-control">
+                            <label for="reviewText">Your Review</label>
+                            <textarea id="reviewText" name="reviewText" placeholder="Share your travel experience..." required></textarea>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                            <button type="button" onclick="cancelReview()" class="btn btn-outline">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <aside role="navigation" aria-label="Booking Options">
+                <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg); position: sticky; top: 100px;">
+                    <h3>Book Your Trip</h3>
+
+                    <div style="display: grid; gap: 1rem; margin: 1.5rem 0;">
+                        <div>
+                            <label for="checkIn">Check In</label>
+                            <input type="date" id="checkIn" name="checkIn" required>
+                        </div>
+
+                        <div>
+                            <label for="checkOut">Check Out</label>
+                            <input type="date" id="checkOut" name="checkOut" required>
+                        </div>
+
+                        <div>
+                            <label for="guests">Guests</label>
+                            <input type="number" id="guests" name="guests" value="1" min="1" max="10" required>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Average Price</span>
+                            <strong id="pricePerNight">$200</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Number of Nights</span>
+                            <strong id="numberOfNights">0</strong>
+                        </div>
+                        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 0.5rem 0;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <strong>Total</strong>
+                            <strong style="color: var(--primary-color); font-size: 1.2rem;" id="totalPrice">$0</strong>
+                        </div>
+                    </div>
+
+                    <a href="booking.html" class="btn btn-primary" style="width: 100%; text-align: center;">Book Now</a>
+
+                    <div style="background: white; padding: 1rem; border-radius: var(--radius-md); margin-top: 1rem; font-size: 0.9rem;">
+                        <p style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> Free cancellation
+                        </p>
+                        <p style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> Best price guarantee
+                        </p>
+                        <p>
+                            <i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> 24/7 support
+                        </p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#featured">Destinations</a></li>
+                        <li><a href="../index.html#searchSection">Search</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Styles -->
+    <style>
+        @media (max-width: 767px) {
+            main > div {
+                grid-template-columns: 1fr !important;
+            }
+
+            aside > div {
+                position: static !important;
+            }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Mock destination data
+        const mockDestinationData = {
+            paris: {
+                name: 'Paris, France',
+                description: 'Experience the magic of the City of Light with its iconic landmarks, world-class museums, and charming cafés. Paris has been a center of art, fashion, and culture for centuries.',
+                highlights: ['Eiffel Tower', 'Louvre Museum', 'Notre-Dame Cathedral', 'Arc de Triomphe', 'Champs-Élysées'],
+                bestTime: 'April to June, September to October',
+                distance: '~5,400 km',
+                language: 'French',
+                estimatedCost: 'From $1,800'
+            },
+            tokyo: {
+                name: 'Tokyo, Japan',
+                description: 'Discover ancient temples and modern technology in the bustling metropolis of Tokyo. This incredible city seamlessly blends tradition with cutting-edge innovation.',
+                highlights: ['Senso-ji Temple', 'Tokyo Tower', 'Shibuya Crossing', 'Tsukiji Market', 'Imperial Palace'],
+                bestTime: 'March to May, September to October',
+                distance: '~9,600 km',
+                language: 'Japanese',
+                estimatedCost: 'From $2,200'
+            }
+        };
+
+        function loadDestination() {
+            const params = new URLSearchParams(window.location.search);
+            const destinationId = params.get('id') || 'paris';
+            const data = mockDestinationData[destinationId] || mockDestinationData.paris;
+
+            document.getElementById('destinationName').textContent = data.name;
+            document.getElementById('destinationTagline').textContent = data.description.substring(0, 100) + '...';
+            document.getElementById('destinationDescription').textContent = data.description;
+            document.getElementById('bestTime').textContent = data.bestTime;
+            document.getElementById('distance').textContent = data.distance;
+            document.getElementById('language').textContent = data.language;
+            document.getElementById('estimatedCost').textContent = data.estimatedCost;
+
+            const highlightsList = document.getElementById('highlightsList');
+            highlightsList.innerHTML = data.highlights.map(highlight => `
+                <li style="background: white; border-left: 4px solid var(--primary-color); padding: 1rem; border-radius: var(--radius-md);">
+                    <h4><i class="fas fa-landmark" style="color: var(--primary-color);"></i> ${highlight}</h4>
+                </li>
+            `).join('');
+        }
+
+        function calculatePrice() {
+            const checkIn = new Date(document.getElementById('checkIn').value);
+            const checkOut = new Date(document.getElementById('checkOut').value);
+            const guests = parseInt(document.getElementById('guests').value);
+
+            if (checkIn && checkOut && checkIn < checkOut) {
+                const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+                const pricePerNight = 200;
+                const total = nights * pricePerNight * guests;
+
+                document.getElementById('numberOfNights').textContent = nights;
+                document.getElementById('totalPrice').textContent = '$' + total.toLocaleString();
+            }
+        }
+
+        document.getElementById('checkIn')?.addEventListener('change', calculatePrice);
+        document.getElementById('checkOut')?.addEventListener('change', calculatePrice);
+        document.getElementById('guests')?.addEventListener('change', calculatePrice);
+
+        function scrollToReviewForm() {
+            const form = document.getElementById('reviewForm');
+            form.style.display = 'block';
+            form.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('reviewTitle').focus();
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+            const title = document.getElementById('reviewTitle').value;
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value;
+
+            // Save review
+            saveToLocalStorage('lastReview', { title, rating, text, date: new Date() });
+            showNotification('Review submitted successfully!', 'success');
+
+            // Reset form
+            event.target.reset();
+            document.getElementById('reviewForm').style.display = 'none';
+        }
+
+        function cancelReview() {
+            document.getElementById('reviewForm').style.display = 'none';
+        }
+
+        // Set minimum date for check-in to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkIn').min = today;
+        document.getElementById('checkOut').min = today;
+
+        // Load destination on page load
+        document.addEventListener('DOMContentLoaded', loadDestination);
+    </script>
+</body>
+</html>

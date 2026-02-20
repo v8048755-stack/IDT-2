@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Trip Planner - Smart Travel">
+    <title>AI Trip Planner - Smart Travel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#featured">Destinations</a></li>
+                    <li><a href="ai-trip-planner.html">AI Planner</a></li>
+                    <li><a href="itineraries.html">Itineraries</a></li>
+                    <li><a href="profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" role="region" aria-label="AI Trip Planner">
+        <div class="hero-content">
+            <h1>AI-Powered Trip Planner</h1>
+            <p>Smart travel planning with real-time price comparison & eco-friendly options</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 3rem 1rem;">
+        <!-- Trip Planning Form -->
+        <div style="background: var(--light-color); padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 3rem;">
+            <h2>Plan Your Smart Trip</h2>
+            <form id="tripPlannerForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                <div class="form-group">
+                    <label for="origin">From:</label>
+                    <input type="text" id="origin" name="origin" placeholder="Departure city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">To:</label>
+                    <input type="text" id="destination" name="destination" placeholder="Destination city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="departDate">Departure:</label>
+                    <input type="date" id="departDate" name="departDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="returnDate">Return:</label>
+                    <input type="date" id="returnDate" name="returnDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Budget (USD):</label>
+                    <input type="number" id="budget" name="budget" placeholder="0" min="0" step="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="travelersAI">Travelers:</label>
+                    <input type="number" id="travelersAI" name="travelers" value="1" min="1" max="9">
+                </div>
+
+                <div class="form-group">
+                    <label for="budgetMode">Budget Mode:</label>
+                    <select id="budgetMode" onchange="updateTransportModes()">
+                        <option value="cheapest">Cheapest Route</option>
+                        <option value="fastest">Fastest Route</option>
+                        <option value="eco-friendly">Eco-Friendly</option>
+                        <option value="comfort">Comfort</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelers">Include:</label>
+                    <select id="inclusions" multiple style="min-height: 40px;">
+                        <option value="hotels">Hotels</option>
+                        <option value="restaurants">Restaurants</option>
+                        <option value="attractions">Attractions</option>
+                        <option value="photos">Photo Spots</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="padding: 1rem;">
+                    <i class="fas fa-brain"></i> Plan Trip with AI
+                </button>
+            </form>
+        </div>
+
+        <!-- Results Container -->
+        <div id="plannerResults" style="display: none;">
+            <!-- Price Comparison -->
+            <div style="margin-bottom: 3rem;">
+                <h2>Real-Time Price Comparison</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <!-- Flight Option -->
+                    <div class="price-card" style="background: white; border: 2px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; cursor: pointer; transition: var(--transition);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                            <div>
+                                <h3><i class="fas fa-plane" style="color: #0066cc;"></i> Flight</h3>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Direct flight</p>
+                            </div>
+                            <span class="transport-badge" style="background: #e3f2fd; color: #0066cc; padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 600;">Fastest</span>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <div style="flex: 1;">
+                                <p style="color: var(--text-light); font-size: 0.85rem;">Duration</p>
+                                <p style="font-weight: 600;">2h 30m</p>
+                            </div>
+                            <div style="flex: 1;">
+                                <p style="color: var(--text-light); font-size: 0.85rem;">Distance</p>
+                                <p style="font-weight: 600;">450 km</p>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Eco Score</span>
+                                <span style="font-weight: 600;">2/5 <i class="fas fa-leaf" style="color: #ff6b6b;"></i></span>
+                            </div>
+                            <div style="width: 100%; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden;">
+                                <div style="width: 40%; height: 100%; background: #ff6b6b;"></div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">$<span class="flightPrice">120</span></span>
+                            <span style="color: var(--secondary-color); font-weight: 600;">per person</span>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%;" onclick="selectTransport('flight')">
+                            Select Flight
+                        </button>
+                    </div>
+
+                    <!-- Train Option -->
+                    <div class="price-card" style="background: white; border: 2px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; cursor: pointer; transition: var(--transition);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                            <div>
+                                <h3><i class="fas fa-train" style="color: #388e3c;"></i> Train</h3>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Express service</p>
+                            </div>
+                            <span class="transport-badge" style="background: #f1f8e9; color: #388e3c; padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 600;">Eco-Friendly</span>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <div style="flex: 1;">
+                                <p style="color: var(--text-light); font-size: 0.85rem;">Duration</p>
+                                <p style="font-weight: 600;">6h 15m</p>
+                            </div>
+                            <div style="flex: 1;">
+                                <p style="color: var(--text-light); font-size: 0.85rem;">Distance</p>
+                                <p style="font-weight: 600;">450 km</p>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Eco Score</span>
+                                <span style="font-weight: 600;">4/5 <i class="fas fa-leaf" style="color: #28a745;"></i></span>
+                            </div>
+                            <div style="width: 100%; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden;">
+                                <div style="width: 80%; height: 100%; background: #28a745;"></div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">$<span class="trainPrice">45</span></span>
+                            <span style="color: var(--secondary-color); font-weight: 600;">per person</span>
+                        </div>
+
+                        <button class="btn btn-secondary" style="width: 100%;" onclick="selectTransport('train')">
+                            Select Train
+                        </button>
+                    </div>
+
+                    <!-- Bus Option -->
+                    <div class="price-card" style="background: white; border: 2px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; cursor: pointer; transition: var(--transition);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                            <div>
+                                <h3><i class="fas fa-bus" style="color: #f57c00;"></i> Bus</h3>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Direct route</p>
+                            </div>
+                            <span class="transport-badge" style="background: #fff3e0; color: #f57c00; padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 600;">Cheapest</span>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <div style="flex: 1;">
+                                <p style="color: var(--text-light); font-size: 0.85rem;">Duration</p>
+                                <p style="font-weight: 600;">9h 30m</p>
+                            </div>
+                            <div style="flex: 1;">
+                                <p style="color: var(--text-light); font-size: 0.85rem;">Distance</p>
+                                <p style="font-weight: 600;">450 km</p>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Eco Score</span>
+                                <span style="font-weight: 600;">3/5 <i class="fas fa-leaf" style="color: #fbc02d;"></i></span>
+                            </div>
+                            <div style="width: 100%; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden;">
+                                <div style="width: 60%; height: 100%; background: #fbc02d;"></div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">$<span class="busPrice">25</span></span>
+                            <span style="color: var(--secondary-color); font-weight: 600;">per person</span>
+                        </div>
+
+                        <button class="btn btn-secondary" style="width: 100%;" onclick="selectTransport('bus')">
+                            Select Bus
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Updates & Alerts -->
+            <div style="margin-bottom: 3rem;">
+                <h2>Travel Alerts & Updates</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <!-- Weather Alert -->
+                    <div style="background: white; border: 1px solid var(--border-color); border-left: 4px solid #1976d2; padding: 1.5rem; border-radius: var(--radius-lg);">
+                        <h4 style="margin-bottom: 1rem;">
+                            <i class="fas fa-cloud-sun" style="color: #1976d2;"></i> Weather
+                        </h4>
+                        <p style="margin-bottom: 0.5rem; color: var(--text-light);">Partly cloudy, 72°F</p>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Good travel conditions expected</p>
+                    </div>
+
+                    <!-- Crowd Alert -->
+                    <div style="background: white; border: 1px solid var(--border-color); border-left: 4px solid #d32f2f; padding: 1.5rem; border-radius: var(--radius-lg);">
+                        <h4 style="margin-bottom: 1rem;">
+                            <i class="fas fa-users" style="color: #d32f2f;"></i> Crowd Prediction
+                        </h4>
+                        <p style="margin-bottom: 0.5rem; color: var(--text-light);">High crowd expected</p>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Travel early morning for better experience</p>
+                    </div>
+
+                    <!-- Price Alert -->
+                    <div style="background: white; border: 1px solid var(--border-color); border-left: 4px solid #388e3c; padding: 1.5rem; border-radius: var(--radius-lg);">
+                        <h4 style="margin-bottom: 1rem;">
+                            <i class="fas fa-tag" style="color: #388e3c;"></i> Price Update
+                        </h4>
+                        <p style="margin-bottom: 0.5rem; color: var(--text-light);">Prices updated 2 mins ago</p>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Train prices down by 15% this week</p>
+                    </div>
+
+                    <!-- Safety Alert -->
+                    <div style="background: white; border: 1px solid var(--border-color); border-left: 4px solid #f57f17; padding: 1.5rem; border-radius: var(--radius-lg);">
+                        <h4 style="margin-bottom: 1rem;">
+                            <i class="fas fa-shield-alt" style="color: #f57f17;"></i> Safety Tips
+                        </h4>
+                        <p style="margin-bottom: 0.5rem; color: var(--text-light);">Solo traveler friendly destination</p>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Well-lit areas & 24/7 support available</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GPS Route Tracker -->
+            <div style="margin-bottom: 3rem;">
+                <h2>GPS Route & Distance Tracker</h2>
+                <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; margin-top: 1.5rem;">
+                    <div id="mapContainer" style="width: 100%; height: 300px; background: #f0f0f0; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                        <div style="text-align: center; color: var(--text-light);">
+                            <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                            <p>Route Map (Integration Ready)</p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md);">
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Total Distance</p>
+                            <p style="font-size: 1.5rem; font-weight: 700;" id="totalDistance">450 km</p>
+                        </div>
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md);">
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Estimated Time</p>
+                            <p style="font-size: 1.5rem; font-weight: 700;" id="estimatedTime">6h 15m</p>
+                        </div>
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: var(--radius-md);">
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Rest Stops</p>
+                            <p style="font-size: 1.5rem; font-weight: 700;" id="restStops">3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Share Itinerary -->
+            <div style="background: var(--light-color); padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 3rem;">
+                <h2>Share Your Itinerary</h2>
+                <p style="color: var(--text-light); margin-bottom: 1.5rem;">One-tap sharing to social media</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" onclick="shareItinerary('facebook')" style="width: 100%;">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </button>
+                    <button class="btn btn-primary" onclick="shareItinerary('twitter')" style="width: 100%;">
+                        <i class="fab fa-twitter"></i> Twitter
+                    </button>
+                    <button class="btn btn-primary" onclick="shareItinerary('instagram')" style="width: 100%;">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </button>
+                    <button class="btn btn-primary" onclick="shareItinerary('whatsapp')" style="width: 100%;">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </button>
+                    <button class="btn btn-primary" onclick="shareItinerary('email')" style="width: 100%;">
+                        <i class="fas fa-envelope"></i> Email
+                    </button>
+                    <button class="btn btn-primary" onclick="copyItineraryLink()" style="width: 100%;">
+                        <i class="fas fa-link"></i> Copy Link
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" style="text-align: center; padding: 3rem; background: var(--light-color); border-radius: var(--radius-lg);">
+            <i class="fas fa-search" style="font-size: 3rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+            <h2 style="color: var(--text-light);">Plan your trip to see results</h2>
+            <p style="color: var(--text-light);">Fill in the form above and let AI suggest the best routes</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#featured">Destinations</a></li>
+                        <li><a href="ai-trip-planner.html">AI Planner</a></li>
+                        <li><a href="itineraries.html">Itineraries</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Styles -->
+    <style>
+        .price-card:hover {
+            box-shadow: var(--box-shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 767px) {
+            main > div:first-child {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/ai-planner.js"></script>
+</body>
+</html>

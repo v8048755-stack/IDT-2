@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Best Photo Spots Map - Smart Travel">
+    <title>Photo Spots - Smart Travel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../index.html" class="logo" aria-label="Smart Travel Home">
+                    <i class="fas fa-globe"></i> Smart Travel
+                </a>
+            </div>
+            <nav class="navbar-menu" role="navigation" aria-label="Main Navigation">
+                <button class="menu-toggle" aria-label="Toggle Navigation" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-items" id="navItems">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#featured">Destinations</a></li>
+                    <li><a href="ai-trip-planner.html">AI Planner</a></li>
+                    <li><a href="itineraries.html">Itineraries</a></li>
+                    <li><a href="profile.html">My Bookings</a></li>
+                    <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" role="region" aria-label="Photo Spots">
+        <div class="hero-content">
+            <h1>Best Photo Spots Map</h1>
+            <p>Capture perfect moments at iconic locations</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 3rem 1rem;">
+        <!-- Filter & Search -->
+        <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Find Photo Spots</h2>
+            <form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                <div class="form-group">
+                    <label for="photoDestination">Destination:</label>
+                    <input type="text" id="photoDestination" placeholder="e.g., Paris, Tokyo">
+                </div>
+
+                <div class="form-group">
+                    <label for="photoType">Type:</label>
+                    <select id="photoType">
+                        <option value="">All Types</option>
+                        <option value="landscape">Landscape</option>
+                        <option value="portrait">Portrait</option>
+                        <option value="sunset">Sunset</option>
+                        <option value="urban">Urban</option>
+                        <option value="nature">Nature</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Difficulty:</label>
+                    <select id="difficulty">
+                        <option value="">All Levels</option>
+                        <option value="easy">Easy Access</option>
+                        <option value="moderate">Moderate Hike</option>
+                        <option value="difficult">Challenging Hike</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn btn-primary" style="padding: 1rem;" onclick="searchPhotoSpots()">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </form>
+        </div>
+
+        <!-- Map Container -->
+        <div style="background: white; border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 3rem; box-shadow: var(--box-shadow);">
+            <div id="photoMap" style="width: 100%; height: 400px; background: #f0f0f0; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 2rem;">
+                <div style="text-align: center; color: var(--text-light);">
+                    <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                    <p>Interactive Map (Integration Ready)</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                <!-- Spots List -->
+                <div>
+                    <h3 style="margin-bottom: 1rem;">Nearby Spots</h3>
+                    <div id="spotsList" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- Will be populated with spots -->
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div>
+                    <h3 style="margin-bottom: 1rem;">Photo Tips</h3>
+                    <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--radius-md);">
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="margin-bottom: 0.5rem;">
+                                <i class="fas fa-camera" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Best Time
+                            </h4>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Golden hour (6 AM - 9 AM, 5 PM - 8 PM)</p>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="margin-bottom: 0.5rem;">
+                                <i class="fas fa-sun" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Weather
+                            </h4>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Clear skies recommended for landscape shots</p>
+                        </div>
+
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem;">
+                                <i class="fas fa-shoe-prints" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Accessibility
+                            </h4>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Check hiking difficulty before visiting</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery of Photos -->
+        <div>
+            <h2 style="margin-bottom: 1.5rem;">Community Photos</h2>
+            <div id="photoGallery" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+                <!-- Gallery items will be populated here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Smart Travel is your one-stop destination for finding, booking, and reviewing travel options worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#featured">Destinations</a></li>
+                        <li><a href="ai-trip-planner.html">AI Planner</a></li>
+                        <li><a href="itineraries.html">Itineraries</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@smarttravel.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        const photoSpots = [
+            {
+                name: 'Eiffel Tower Viewpoint',
+                destination: 'Paris',
+                type: 'landscape',
+                bestTime: 'Sunset',
+                difficulty: 'easy',
+                tips: 'Shoot from Trocadéro for best angle',
+                rating: 5,
+                image: 'https://via.placeholder.com/200x150?text=Eiffel'
+            },
+            {
+                name: 'Senso-ji Temple',
+                destination: 'Tokyo',
+                type: 'portrait',
+                bestTime: 'Early morning',
+                difficulty: 'easy',
+                tips: 'Arrive early to avoid crowds',
+                rating: 4.9,
+                image: 'https://via.placeholder.com/200x150?text=Temple'
+            },
+            {
+                name: 'Taj Mahal',
+                destination: 'Agra',
+                type: 'landscape',
+                bestTime: 'Sunrise',
+                difficulty: 'moderate',
+                tips: 'Professional permits required',
+                rating: 5,
+                image: 'https://via.placeholder.com/200x150?text=Taj'
+            },
+            {
+                name: 'Golden Gate Bridge',
+                destination: 'San Francisco',
+                type: 'sunset',
+                bestTime: 'Dusk',
+                difficulty: 'easy',
+                tips: 'Bring a tripod',
+                rating: 4.8,
+                image: 'https://via.placeholder.com/200x150?text=Bridge'
+            }
+        ];
+
+        function searchPhotoSpots() {
+            const destination = document.getElementById('photoDestination').value.toLowerCase();
+            const type = document.getElementById('photoType').value;
+            const difficulty = document.getElementById('difficulty').value;
+
+            let filtered = photoSpots;
+
+            if (destination) {
+                filtered = filtered.filter(spot => spot.destination.toLowerCase().includes(destination));
+            }
+
+            if (type) {
+                filtered = filtered.filter(spot => spot.type === type);
+            }
+
+            if (difficulty) {
+                filtered = filtered.filter(spot => spot.difficulty === difficulty);
+            }
+
+            displaySpots(filtered);
+        }
+
+        function displaySpots(spots) {
+            const spotsList = document.getElementById('spotsList');
+            const gallery = document.getElementById('photoGallery');
+
+            spotsList.innerHTML = spots.map(spot => `
+                <div style="background: white; padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--primary-color); cursor: pointer;">
+                    <h4 style="margin-bottom: 0.5rem;">${spot.name}</h4>
+                    <p style="color: var(--text-light); font-size: 0.85rem; margin-bottom: 0.5rem;">
+                        <i class="fas fa-location-dot"></i> ${spot.destination}
+                    </p>
+                    <p style="color: var(--text-light); font-size: 0.85rem;">
+                        <i class="fas fa-star" style="color: var(--accent-color);"></i> ${spot.rating}/5
+                    </p>
+                </div>
+            `).join('');
+
+            gallery.innerHTML = spots.map(spot => `
+                <div style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition); cursor: pointer;">
+                    <img src="${spot.image}" alt="${spot.name}" style="width: 100%; height: 150px; object-fit: cover;">
+                    <div style="padding: 1rem; background: white;">
+                        <h4 style="margin-bottom: 0.25rem; font-size: 0.9rem;">${spot.name}</h4>
+                        <p style="color: var(--text-light); font-size: 0.8rem;">${spot.destination}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load initial spots
+        document.addEventListener('DOMContentLoaded', function() {
+            displaySpots(photoSpots);
+        });
+    </script>
+</body>
+</html>
